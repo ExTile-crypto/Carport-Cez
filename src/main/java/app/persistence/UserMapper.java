@@ -1,11 +1,13 @@
 package app.persistence;
 
 import app.entities.User;
+import app.exceptions.DatabaseException;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.UUID;
 
 public class UserMapper {
     ConnectionPool connectionPool;
@@ -15,14 +17,39 @@ public class UserMapper {
 
     }
 
-    public User login(String email, String password){
-        User user =
+
+    public void createUser(String email, String password, String name){
+        String query = "INSERT INTO users (email, password, name, role) VALUES (?,?,?,customer)";
 
 
+
+        try (Connection connection = connectionPool.getConnection();
+        PreparedStatement preparedStatement = connection.prepareStatement(query)){
+
+            preparedStatement.setString(1, email);
+            preparedStatement.setString(2, password);
+            preparedStatement.setString(3, name);
+            preparedStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    public User getUserByEmail(String email){
-        String query = "SELECT user_id, email, password,   FROM users WHERE email = ?";
+
+    public User login(String email, String password) throws DatabaseException {
+        User user = getUserByEmail(email);
+
+        if (user == null || !user.getPassword().equals(password)){
+            throw new DatabaseException("Wrong login data");
+
+        }
+        return user;
+    }
+
+    public User getUserByEmail(String email) throws DatabaseException {
+        String query = "SELECT user_id, email, password, role, name, address, zip, phone " +
+                "FROM users WHERE email = ?";
 
         try (Connection connection = connectionPool.getConnection()) {
             PreparedStatement ps = connection.prepareStatement(query);
@@ -33,17 +60,24 @@ public class UserMapper {
                 if (!resultSet.next()){
                     return null;
                 }
-                String user_id = resultSet.getString("user_id");
-                String password = resultSet.getString("password")
+                UUID user_id = resultSet.getObject("user_id", UUID.class);
+                String password = resultSet.getString("password");
+                String role = resultSet.getString("role");
+                String name = resultSet.getString("name");
+                String address = resultSet.getString("address");
+                int zip = resultSet.getInt("zip");
+                String phone = resultSet.getString("phone");
 
 
+
+
+                return new User(user_id,email, password,role,name,address,zip,phone);
 
             }
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
-        } ;
-
+        }
     }
 
 }
