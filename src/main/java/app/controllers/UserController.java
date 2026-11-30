@@ -1,5 +1,6 @@
 package app.controllers;
 
+import app.entities.User;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
 import app.services.UserService;
@@ -24,9 +25,17 @@ public class UserController {
 
     }
 
-    private void login(Context ctx) {
+    private void login(Context ctx) throws DatabaseException {
         String email = ctx.formParam("email");
         String password = ctx.formParam("password");
+        try {
+            User user = userService.login(email,password);
+            ctx.sessionAttribute("currentUser", user);
+            ctx.redirect("/");
+        } catch (DatabaseException e){
+
+            ctx.render("login");
+        }
     }
 
     private void showLoginPage(Context ctx) {
@@ -49,6 +58,7 @@ public class UserController {
         }
         try {
             userService.register(email,password,name);
+            ctx.redirect("/login");
         } catch (DatabaseException e) {
             throw new RuntimeException(e);
         }
