@@ -19,7 +19,7 @@ public class UserMapper {
 
 
     public void createUser(String email, String password, String name){
-        String query = "INSERT INTO users (email, password, name, role) VALUES (?,?,?,customer)";
+        String query = "INSERT INTO users (email, password, name, role) VALUES (?,?,?,'customer')";
 
 
 
@@ -51,8 +51,8 @@ public class UserMapper {
         String query = "SELECT user_id, email, password, role, name, address, zip, phone " +
                 "FROM users WHERE email = ?";
 
-        try (Connection connection = connectionPool.getConnection()) {
-            PreparedStatement ps = connection.prepareStatement(query);
+        try (Connection connection = connectionPool.getConnection();
+            PreparedStatement ps = connection.prepareStatement(query)){
 
             ps.setString(1, email);
 

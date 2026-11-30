@@ -1,6 +1,7 @@
 package app;
 
 import app.configuration.ThymeleafConfig;
+import app.controllers.UserController;
 import app.persistence.ConnectionPool;
 import io.javalin.Javalin;
 import io.javalin.rendering.template.JavalinThymeleaf;
@@ -20,9 +21,14 @@ public class Main {
             config.staticFiles.add("/public");
             config.fileRenderer(new JavalinThymeleaf(ThymeleafConfig.templateEngine()));
 
+            UserController userController = new UserController(connectionPool);
+            userController.setRoutes(config);
+
+
             // Static page previews (replace with controller routes as features land)
             config.routes.get("/", ctx -> ctx.render("index"));
             config.routes.get("/login", ctx -> ctx.render("login"));
+            config.routes.get("/register", ctx -> ctx.render("register"));
             config.routes.get("/request", ctx -> ctx.render("request"));
             config.routes.get("/orders", ctx -> ctx.render("orders"));
             config.routes.get("/orders/{id}", ctx -> ctx.render("order"));
