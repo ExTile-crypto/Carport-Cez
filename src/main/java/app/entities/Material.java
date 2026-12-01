@@ -11,9 +11,10 @@ public class Material {
     private String unit;
     private int length;
     private BigDecimal price;
+    private String type;
 
     public Material(UUID materialId, String name,
-                    String unit, int length,
+                    String type, String unit, int length,
                     BigDecimal price) {
         this.materialId = materialId;
         this.name = name;
@@ -24,6 +25,14 @@ public class Material {
 
     public UUID getMaterialId() {
         return materialId;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     public String getName() {
