@@ -1,22 +1,42 @@
 package app.calculators;
 
+import app.entities.Material;
+import app.entities.Order;
+import app.entities.OrderLine;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class RafterCalc {
+    // Spær
+    int max_spacing_Cm;
+    private static final String RAFTER_TYPE = "SPAERTRAE";
 
-    int max_spacing_mm;
+    private final List<Material> rafterList = new ArrayList<>();
 
 
-    public int rafterCount(int carportlengthMm){
-        int raftercount = carportlengthMm / max_spacing_mm;
-        return raftercount;
+    public int rafterCount(int carportlengthCm) {
+        int raftercount = carportlengthCm / max_spacing_Cm;
+        return raftercount + 1;
     }
 
-    public double calcRafterSpacing(int carportlengthMm){
 
-        return (double) carportlengthMm /rafterCount(carportlengthMm);
+    public double calcRafterSpacing(int carportlengthCm) {
+        return (double) carportlengthCm / rafterCount(carportlengthCm);
     }
 
-
-
+    public List<OrderLine> calcRafter(int carportWidthCm, int carportlengthCm) {
+        Material pick = null;
+        for(Material m : rafterList) {
+            if (m.getLength() >= carportWidthCm) {
+                pick = m;
+                break;
+            }
+        }
+        List<OrderLine> lines = new ArrayList<>();
+        lines.add(new OrderLine(pick.getMaterialId(), rafterCount(carportlengthCm), "Spær" ));
+        return lines;
+    }
 
 
 }

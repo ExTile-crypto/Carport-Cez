@@ -20,6 +20,11 @@ public class OrderLine {
         this.quantity = quantity;
         this.description = description;
     }
+    public OrderLine(UUID materialId, int quantity, String description) {
+        this.materialId = materialId;
+        this.quantity = quantity;
+        this.description = description;
+    }
 
     public UUID getOrderLineId() {
         return orderLineId;

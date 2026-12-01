@@ -1,0 +1,52 @@
+package app.persistence;
+
+import app.entities.Material;
+import app.exceptions.DatabaseException;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class MaterialMapper {
+
+    ConnectionPool connectionPool;
+
+    public MaterialMapper(ConnectionPool connectionPool){
+        this.connectionPool=connectionPool;
+
+    }
+
+    public List<Material> getAllMaterials() throws DatabaseException {
+        String query = "SELECT material_id, name, type, unit, length, price FROM materials";
+        List<Material> materials = new ArrayList<>();
+
+        try(Connection connection = connectionPool.getConnection();
+            PreparedStatement ps = connectionPool.getConnection().prepareStatement(query);
+            ResultSet rs = ps.executeQuery()){
+
+            while(rs.next()){
+                Object materialId = rs.getObject("material_id");
+                String name = rs.getString("name");
+                String type = rs.getString("type");
+                String unit = rs.getString("unit");
+                int length = rs.getInt("length");
+                double price = rs.getDouble("price");
+
+                materials.add(new Material(materialId, name, type, unit, length, price));
+
+
+            }
+
+        } catch (SQLException e) {
+            throw new DatabaseException("Couldnt fetch materials", e.getMessage());
+        }
+        return materials;
+
+    }
+
+
+
+}

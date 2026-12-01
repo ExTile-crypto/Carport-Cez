@@ -18,9 +18,13 @@ public class Material {
                     BigDecimal price) {
         this.materialId = materialId;
         this.name = name;
+        this.type = type;
         this.unit = unit;
         this.length = length;
         this.price = price;
+    }
+
+    public Material(Object materialId, String name, String type, String unit, int length, double price) {
     }
 
     public UUID getMaterialId() {
