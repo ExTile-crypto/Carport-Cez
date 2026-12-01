@@ -15,11 +15,11 @@ public class BeamCalc {
 
 
     public BeamCalc(List<Material> materials){
-            for (Material m : materials){
-                if (m.getType()!=null && m.getType().equals(BEAM_TYPE)){
-                    beamList.add(m);
-                }
+        for (Material m : materials){
+            if (m.getType()!=null && m.getType().equals(BEAM_TYPE)){
+                beamList.add(m);
             }
+        }
         beamList.sort(Comparator.comparingInt(Material::getLength));
     }
 

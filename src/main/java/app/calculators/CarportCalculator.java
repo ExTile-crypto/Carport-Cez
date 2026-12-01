@@ -16,8 +16,8 @@ public class CarportCalculator {
 
     public List<OrderLine> calcPartsList(int widthCm, int length){
         List<OrderLine> lines = new ArrayList<>();
-        lines.addAll( );
-
+        lines.addAll(new BeamCalc(materials).calcBeams(length));
+        lines.addAll(new RafterCalc(materials).calcRafter(widthCm,length));
 
         return lines;
     }

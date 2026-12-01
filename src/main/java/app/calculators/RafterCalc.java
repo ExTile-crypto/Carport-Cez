@@ -5,6 +5,7 @@ import app.entities.Order;
 import app.entities.OrderLine;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class RafterCalc {
@@ -13,6 +14,16 @@ public class RafterCalc {
     private static final String RAFTER_TYPE = "SPAERTRAE";
 
     private final List<Material> rafterList = new ArrayList<>();
+
+    public RafterCalc(List<Material> materials) {
+        for (Material m : materials){
+            if (m.getType()!=null && m.getType().equals(RAFTER_TYPE)){
+                rafterList.add(m);
+            }
+        }
+        rafterList.sort(Comparator.comparingInt(Material::getLength));
+    }
+
 
 
     public int rafterCount(int carportlengthCm) {
