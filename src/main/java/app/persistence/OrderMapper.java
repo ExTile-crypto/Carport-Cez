@@ -1,0 +1,62 @@
+package app.persistence;
+
+import app.entities.Order;
+import app.entities.OrderLine;
+import app.exceptions.DatabaseException;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.UUID;
+
+public class OrderMapper {
+ConnectionPool connectionPool;
+    public OrderMapper(ConnectionPool connectionPool){
+        this.connectionPool=connectionPool;
+
+    }
+
+    public void createOrderLines(UUID orderId, List<OrderLine> lines) throws DatabaseException{
+        String query = "INSERT INTO order_lines (order_id, material_id, quantity, description) VALUES (?,?,?,?)";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(query)){
+
+            for (OrderLine line : lines) {
+                preparedStatement.setObject(1, orderId);
+                preparedStatement.setObject(2, line.getMaterialId());
+                preparedStatement.setObject(3, line.getQuantity());
+                preparedStatement.setObject(4, line.getDescription());
+                preparedStatement.addBatch();
+            }
+            preparedStatement.executeBatch();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public UUID createOrder(Order order) throws DatabaseException {
+        String query = "INSERT INTO orders (customer_id, width, length, shed_width, shed_length)" + "VALUES (?,?,?,?,?) RETURNING order_id";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(query)){
+            UUID orderId;
+
+                preparedStatement.setObject(1, order.getCustomerId());
+                preparedStatement.setInt(2, order.getWidth());
+                preparedStatement.setInt(3, order.getLength());
+                try (ResultSet rs = preparedStatement.executeQuery()){
+                    rs.next();
+                    orderId = (UUID) rs.getObject("order_id");
+                }
+                return orderId;
+
+            } catch (SQLException ex) {
+            throw new RuntimeException(ex);
+        }
+    }
+
+
+}

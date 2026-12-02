@@ -3,12 +3,14 @@ package app.persistence;
 import app.entities.Material;
 import app.exceptions.DatabaseException;
 
+import javax.xml.crypto.Data;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class MaterialMapper {
 
@@ -23,11 +25,11 @@ public class MaterialMapper {
         String query = "SELECT material_id, name, type, unit, length, price FROM materials";
         List<Material> materials = new ArrayList<>();
 
-        try(Connection connection = connectionPool.getConnection();
-            PreparedStatement ps = connectionPool.getConnection().prepareStatement(query);
-            ResultSet rs = ps.executeQuery()){
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
 
-            while(rs.next()){
+            while (rs.next()) {
                 Object materialId = rs.getObject("material_id");
                 String name = rs.getString("name");
                 String type = rs.getString("type");
@@ -46,7 +48,6 @@ public class MaterialMapper {
         return materials;
 
     }
-
 
 
 }

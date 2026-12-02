@@ -26,7 +26,6 @@ public class Main {
 
 
             // Static page previews (replace with controller routes as features land)
-            config.routes.get("/", ctx -> ctx.render("index"));
             config.routes.get("/request", ctx -> ctx.render("request"));
             config.routes.get("/orders", ctx -> ctx.render("orders"));
             config.routes.get("/orders/{id}", ctx -> ctx.render("order"));

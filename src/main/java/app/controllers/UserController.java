@@ -23,6 +23,8 @@ public class UserController {
         app.routes.get("/register", ctx -> showRegisterPage(ctx));
         app.routes.post("/register", ctx -> register(ctx));
 
+        app.routes.get("/", ctx -> showMainPage(ctx));
+
     }
 
     private void login(Context ctx) throws DatabaseException {
@@ -63,4 +65,9 @@ public class UserController {
             throw new RuntimeException(e);
         }
     }
+    private void showMainPage(Context ctx){
+        ctx.render("/index");
+
+    }
+
 }
