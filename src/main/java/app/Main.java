@@ -1,6 +1,7 @@
 package app;
 
 import app.configuration.ThymeleafConfig;
+import app.controllers.OrderController;
 import app.controllers.UserController;
 import app.persistence.ConnectionPool;
 import io.javalin.Javalin;
@@ -24,9 +25,11 @@ public class Main {
             UserController userController = new UserController(connectionPool);
             userController.setRoutes(config);
 
+            OrderController orderController = new OrderController(connectionPool);
+            orderController.setRoutes(config);
+
 
             // Static page previews (replace with controller routes as features land)
-            config.routes.get("/request", ctx -> ctx.render("request"));
             config.routes.get("/orders", ctx -> ctx.render("orders"));
             config.routes.get("/orders/{id}", ctx -> ctx.render("order"));
             config.routes.get("/customer/orders", ctx -> ctx.render("customer-order"));
