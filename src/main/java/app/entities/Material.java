@@ -24,9 +24,6 @@ public class Material {
         this.price = price;
     }
 
-    public Material(Object materialId, String name, String type, String unit, int length, double price) {
-    }
-
     public UUID getMaterialId() {
         return materialId;
     }

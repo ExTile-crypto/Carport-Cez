@@ -4,6 +4,7 @@ import app.entities.Material;
 import app.exceptions.DatabaseException;
 
 import javax.xml.crypto.Data;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -30,12 +31,12 @@ public class MaterialMapper {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Object materialId = rs.getObject("material_id");
+                UUID materialId = rs.getObject("material_id", UUID.class);
                 String name = rs.getString("name");
                 String type = rs.getString("type");
                 String unit = rs.getString("unit");
                 int length = rs.getInt("length");
-                double price = rs.getDouble("price");
+                BigDecimal price = rs.getBigDecimal("price");
 
                 materials.add(new Material(materialId, name, type, unit, length, price));
 

@@ -7,6 +7,7 @@ import app.entities.OrderLine;
 import app.entities.User;
 import app.exceptions.DatabaseException;
 import app.persistence.ConnectionPool;
+import app.persistence.OrderMapper;
 import app.services.MaterialService;
 import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
@@ -23,6 +24,8 @@ public class OrderController {
 
     public OrderController(ConnectionPool connectionPool){
         this.connectionPool=connectionPool;
+        this.materialService = new MaterialService(connectionPool);
+        this.orderService = new OrderService(new OrderMapper(connectionPool), connectionPool);
 
     }
 
@@ -44,6 +47,7 @@ public class OrderController {
         List<Material> materials = materialService.getAllMaterials();
         List<OrderLine> lines = new CarportCalculator(materials).calcPartsList(carportwidth,carportlength);
         orderService.createOrder(order, lines);
+        ctx.redirect("customer");
         }else {
             ctx.redirect("/login");
         }
