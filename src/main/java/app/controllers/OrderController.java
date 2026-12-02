@@ -42,12 +42,12 @@ public class OrderController {
         int carportlength = Integer.parseInt(ctx.formParam("length"));
 
         Order order = new Order (null, user.getUserId(), null,
-                carportwidth,carportlength,"Request", null,null);
+                carportwidth,carportlength,"request", null,null);
 
         List<Material> materials = materialService.getAllMaterials();
         List<OrderLine> lines = new CarportCalculator(materials).calcPartsList(carportwidth,carportlength);
         orderService.createOrder(order, lines);
-        ctx.redirect("customer");
+        ctx.redirect("/customer/orders");
         }else {
             ctx.redirect("/login");
         }

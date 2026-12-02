@@ -32,9 +32,9 @@ public class BeamCalc {
                 pick = m;
                 break;
             }
-            if (pick == null) {
-                pick = longest;
-            }
+        }
+        if (pick == null) {
+            pick = longest;
         }
         int row = carportLengthCm / pick.getLength();
         if (carportLengthCm % pick.getLength() != 0){

@@ -10,7 +10,7 @@ import java.util.List;
 
 public class RafterCalc {
     // Spær
-    int max_spacing_Cm;
+    private static final int max_spacing_Cm = 50;
     private static final String RAFTER_TYPE = "SPAERTRAE";
 
     private final List<Material> rafterList = new ArrayList<>();

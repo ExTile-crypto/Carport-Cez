@@ -38,7 +38,7 @@ ConnectionPool connectionPool;
         }
     }
     public UUID createOrder(Order order) throws DatabaseException {
-        String query = "INSERT INTO orders (customer_id, width, length, shed_width, shed_length)" + "VALUES (?,?,?,?,?) RETURNING order_id";
+        String query = "INSERT INTO orders (customer_id, width, length)" + "VALUES (?,?,?) RETURNING order_id";
 
         try (Connection connection = connectionPool.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement(query)){
