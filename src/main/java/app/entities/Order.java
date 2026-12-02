@@ -13,8 +13,7 @@ public class Order {
 
     private int width;
     private int length;
-    private Integer shedWidth;
-    private Integer shedLength;
+
 
     private String status;
     private BigDecimal salesPrice;
@@ -22,7 +21,6 @@ public class Order {
 
     public Order(UUID orderId, UUID customerId,
                  UUID salespersonId, int width, int length,
-                 Integer shedWidth, Integer shedLength,
                  String status, BigDecimal salesPrice,
                  LocalDateTime creationDate) {
 
@@ -31,8 +29,7 @@ public class Order {
         this.salespersonId = salespersonId;
         this.width = width;
         this.length = length;
-        this.shedWidth = shedWidth;
-        this.shedLength = shedLength;
+
         this.status = status;
         this.salesPrice = salesPrice;
         this.creationDate = creationDate;
@@ -56,14 +53,6 @@ public class Order {
 
     public int getLength() {
         return length;
-    }
-
-    public Integer getShedWidth() {
-        return shedWidth;
-    }
-
-    public Integer getShedLength() {
-        return shedLength;
     }
 
     public String getStatus() {
