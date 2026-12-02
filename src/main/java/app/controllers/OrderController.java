@@ -34,7 +34,7 @@ public class OrderController {
 
     public void sendRequest(Context ctx) throws DatabaseException {
         User user = ctx.sessionAttribute("currentUser");
-
+        if (user != null){
         int carportwidth = Integer.parseInt(ctx.formParam("width"));
         int carportlength = Integer.parseInt(ctx.formParam("length"));
 
@@ -44,7 +44,9 @@ public class OrderController {
         List<Material> materials = materialService.getAllMaterials();
         List<OrderLine> lines = new CarportCalculator(materials).calcPartsList(carportwidth,carportlength);
         orderService.createOrder(order, lines);
-
+        }else {
+            ctx.redirect("/login");
+        }
 
 
     }
