@@ -19,8 +19,6 @@ CREATE TABLE IF NOT EXISTS public.orders
     salesperson_id uuid REFERENCES public.users (user_id),
     width          integer NOT NULL,
     length         integer NOT NULL,
-    shed_width     integer,
-    shed_length    integer,
     status         varchar NOT NULL DEFAULT 'request'
     CHECK (status IN ('request', 'offer_sent', 'paid', 'delivered')),
     sales_price    numeric(10,2),

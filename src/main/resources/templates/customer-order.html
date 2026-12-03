@@ -63,7 +63,7 @@
                     <div class="notice locked">
                         <svg><use href="#i-lock"/></svg>
                         <span>Den fulde stykliste med alle materialer og mængder bliver tilgængelig her, når ordren er betalt.
-                              Indtil da kan du se tegningen og den samlede pris.</span>
+                              Indtil da kan du se tegningen og prisen, når din sælger har sendt tilbuddet.</span>
                     </div>
                 </div>
             </section>
@@ -97,7 +97,22 @@
         <!-- RIGHT -->
         <div class="col">
 
-            <section class="card">
+            <!-- Offer: waiting for salesperson review -->
+            <section class="card" th:if="${order != null and order.status == 'request'}">
+                <div class="card-head">
+                    <svg><use href="#i-file"/></svg>
+                    Dit tilbud
+                </div>
+                <div class="card-body">
+                    <div class="notice">
+                        <svg><use href="#i-info"/></svg>
+                        <span>En sælger gennemgår din forespørgsel. Du får en pris her, når tilbuddet er sendt.</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Offer: price shown once the salesperson has sent it -->
+            <section class="card" th:if="${order == null or order.status != 'request'}">
                 <div class="card-head">
                     <svg><use href="#i-file"/></svg>
                     Dit tilbud
@@ -107,10 +122,6 @@
                         <div class="price-row">
                             <span class="lbl">Carport</span>
                             <span class="val">600 × 780 cm, fladt tag</span>
-                        </div>
-                        <div class="price-row">
-                            <span class="lbl">Redskabsrum</span>
-                            <span class="val">210 × 530 cm</span>
                         </div>
                         <div class="price-row">
                             <span class="lbl">Pris excl. moms</span>

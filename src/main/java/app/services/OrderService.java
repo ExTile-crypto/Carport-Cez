@@ -22,8 +22,12 @@ public class OrderService {
     public void createOrder(Order order, List<OrderLine> lines) throws DatabaseException {
         UUID orderid = orderMapper.createOrder(order);
         orderMapper.createOrderLines(orderid, lines);
-
-
+    }
+    public void getAllOrder() throws DatabaseException {
+        orderMapper.getAllOrders();
+    }
+    public void updateRequestStatus(UUID orderid, String status) throws DatabaseException {
+        orderMapper.updateRequestStatus(orderid,status);
     }
 
 }

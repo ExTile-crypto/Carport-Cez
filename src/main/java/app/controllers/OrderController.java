@@ -13,7 +13,9 @@ import app.services.OrderService;
 import io.javalin.config.JavalinConfig;
 import io.javalin.http.Context;
 
+import javax.xml.crypto.Data;
 import java.util.List;
+import java.util.UUID;
 
 
 public class OrderController {
@@ -31,8 +33,15 @@ public class OrderController {
 
     public void setRoutes(JavalinConfig app){
         app.routes.post("/request", ctx ->  sendRequest(ctx));
+        app.routes.get("request", ctx -> requestPage(ctx));
+
+    }
 
 
+
+    public void requestPage(Context ctx) {
+        User user = ctx.sessionAttribute("currentUser");
+        ctx.render("request");
     }
 
     public void sendRequest(Context ctx) throws DatabaseException {
@@ -51,8 +60,24 @@ public class OrderController {
         }else {
             ctx.redirect("/login");
         }
+    }
+    public void orderStatusUpdate(Context ctx) throws DatabaseException {
+
+        String status = ctx.formParam("status");
+        UUID orderId = UUID.fromString(ctx.pathParam("id"));
+        if (status.equals("offer_sent" ) || status.equals("paid") || status.equals("delivered")){
+            orderService.updateRequestStatus(orderId, status);
+        } else {
+            ctx.redirect("/");
+        }
+
+
+
+
+
 
 
     }
+
 
 }

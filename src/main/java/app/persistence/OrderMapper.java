@@ -4,10 +4,14 @@ import app.entities.Order;
 import app.entities.OrderLine;
 import app.exceptions.DatabaseException;
 
+import javax.xml.crypto.Data;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -57,6 +61,47 @@ ConnectionPool connectionPool;
             throw new RuntimeException(ex);
         }
     }
+    public void updateRequestStatus(UUID orderid, String status) throws DatabaseException {
+        String query = "UPDATE orders set status = ? where orderid = ?";
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement(query)){
 
+            preparedStatement.setObject(1, orderid);
+            preparedStatement.setString(2, status);
+            preparedStatement.executeUpdate();
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+    public List<Order> getAllOrders() throws DatabaseException {
+        String query = "SELECT order_id, customer_id, salesperson_id, width, length, " +
+                "status, sales_price, creation_date " +
+                "FROM orders ORDER BY creation_date DESC";
+        List<Order> orders = new ArrayList<>();
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement ps = connection.prepareStatement(query);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                UUID orderId = rs.getObject("order_id", UUID.class);
+                UUID customerId = rs.getObject("customer_id", UUID.class);
+                UUID salespersonId = rs.getObject("salesperson_id", UUID.class);
+                int width = rs.getInt("width");
+                int length = rs.getInt("length");
+                String status = rs.getString("status");
+                BigDecimal salesPrice = rs.getBigDecimal("sales_price");
+                LocalDateTime creationDate = rs.getTimestamp("creation_date").toLocalDateTime();
+
+                orders.add(new Order(orderId, customerId, salespersonId, width, length,
+                        status, salesPrice, creationDate));
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Kunne ikke hente ordrer", e.getMessage());
+        }
+        return orders;
+    }
 
 }

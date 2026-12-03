@@ -42,15 +42,4 @@
         salesInput.addEventListener("input", update);
         update();
     }
-
-    // Shed fields enabled only when "Med redskabsrum" is checked
-    var shedToggle = document.querySelector("[data-shed-toggle]");
-    if (shedToggle) {
-        var shedFields = document.querySelectorAll("[data-shed-field]");
-        var sync = function () {
-            shedFields.forEach(function (f) { f.disabled = !shedToggle.checked; });
-        };
-        shedToggle.addEventListener("change", sync);
-        sync();
-    }
 })();
