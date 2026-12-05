@@ -47,6 +47,10 @@ public class BeamCalc {
         lines.add(new OrderLine(pick.getMaterialId(), quantity,"remme"));
         return lines;
     }
+    public boolean hasJoint(int carportLengthCm){
+        return carportLengthCm > beamList.get(beamList.size() - 1).getLength();
+
+    }
 
 
 }
