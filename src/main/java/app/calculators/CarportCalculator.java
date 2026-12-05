@@ -17,13 +17,22 @@ public class CarportCalculator {
 
     public List<OrderLine> calcPartsList(int widthCm, int lengthCm){
         List<OrderLine> lines = new ArrayList<>();
-        BeamCalc beamCalc = new BeamCalc(materials);
-        boolean joint = beamCalc.hasJoint(lengthCm);
 
+        BeamCalc beamCalc = new BeamCalc(materials);
+        RafterCalc rafterCalc = new RafterCalc(materials);
+        PostCalc postCalc = new PostCalc(materials);
+        BeslagCalc beslagCalc = new BeslagCalc(materials);
 
         lines.addAll(beamCalc.calcBeams(lengthCm));
-        lines.addAll(new RafterCalc(materials).calcRafter(widthCm, lengthCm));
-        lines.addAll(new PostCalc(materials).calcPosts(lengthCm, joint));
+        boolean hasJoint = beamCalc.hasJoint(lengthCm);
+
+        lines.addAll(postCalc.calcPosts(lengthCm, hasJoint));
+
+
+        lines.addAll(rafterCalc.calcRafter(widthCm, lengthCm));
+        int rafterCount = rafterCalc.rafterCount(lengthCm);
+
+        lines.addAll(beslagCalc.calcBeslag(rafterCount));
 
 
         return lines;
